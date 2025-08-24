@@ -1,0 +1,16 @@
+<p>regestration-form works!</p>
+<div style="padding: 100px; margin-left: 200px">
+<form>
+    <label>FirstName</label>
+    <input name="StudentName" type="text" ngModel #stuName="ngModel" required>
+    <span *ngIf="stuName.dirty || stuName.untouched"> Please Enter Your Name</span>
+    <br>
+    <label>Email</label>
+    <input name="StudentEmail" type="text" ngModel #stuEmail="ngModel" required email>
+    <span *ngIf="stuName.touched && stuEmail.errors?.['email']"> Please provide your email Id in Correct formate</span>
+</form>
+</div>
+<p>For Understanding dummy Button</p>
+<button (click)=" dummy(stuName, stuEmail)">
+Dummy Me
+</button>
